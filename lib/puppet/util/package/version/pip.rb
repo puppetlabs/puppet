@@ -141,8 +141,8 @@ module Puppet::Util::Package::Version
 
     def compare(this, other)
       if (this.is_a? Array) && (other.is_a? Array)
-        this  = this + [-Float::INFINITY] if this.length < other.length
-        other = other + [-Float::INFINITY] if this.length > other.length
+        this  += [-Float::INFINITY] if this.length < other.length
+        other += [-Float::INFINITY] if this.length > other.length
 
         this.each_with_index do |element, index|
           return compare(element, other.at(index)) if element != other.at(index)
