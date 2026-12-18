@@ -12,18 +12,19 @@ permissions:
 
 jobs:
   rspec_tests:
-    name: ${{ matrix.cfg.os }}(ruby ${{ matrix.cfg.ruby }})
+    # Branch protection on main requires the original check names.
+    name: ${{ matrix.cfg.check || matrix.cfg.os }}(ruby ${{ matrix.cfg.ruby }})
     strategy:
       matrix:
         cfg:
           - {os: ubuntu-latest, ruby: '3.1'}
-          - {os: ubuntu-20.04, ruby: '3.2'} # openssl 1.1.1
+          - {os: ubuntu-24.04, ruby: '3.2', check: ubuntu-20.04}
           - {os: ubuntu-22.04, ruby: '3.2'} # openssl 3
           - {os: ubuntu-22.04, ruby: '3.3'} # openssl 3 / latest Ruby
           - {os: ubuntu-latest, ruby: 'jruby-9.4.3.0'}
-          - {os: windows-2019, ruby: '3.1'}
-          - {os: windows-2019, ruby: '3.2.5'} # openssl 3 & temporarily pinned to ruby 3.2.5, see PA-7108
-          - {os: windows-2019, ruby: '3.3'} # openssl 3 / latest Ruby
+          - {os: windows-2022, ruby: '3.1', check: windows-2019}
+          - {os: windows-2022, ruby: '3.2.5', check: windows-2019} # openssl 3 & temporarily pinned to ruby 3.2.5, see PA-7108
+          - {os: windows-2022, ruby: '3.3', check: windows-2019} # openssl 3 / latest Ruby
 
     runs-on: ${{ matrix.cfg.os }}
     env:
